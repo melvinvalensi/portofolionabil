@@ -1,0 +1,438 @@
+:root {
+  --primary: #ff2a4b;      /* Crimson Red - Merah neon yang tajam, modern, dan tidak bikin mata sakit */
+  --dark: #0a0506;         /* Onyx Obsidian - Hitam pekat dengan sedikit hint merah tipis */
+  --dark2: #140b0d;        /* Deep Burgundy - Untuk variasi latar belakang antar section */
+  --white: #f8fafc;        /* Off-White - Supaya teks kontrasnya pas dan elegan */
+  --gray: #a19a9b;         /* Muted Rose Gray - Abu-abu dengan tone hangat agar serasi */
+  --card: #1c0f12;         /* Card Background - Warna merah-hitam gelap untuk kotak layanan */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--dark);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 20px;
+}
+
+/* NAVBAR */
+header {
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  z-index: 999;
+  backdrop-filter: blur(12px);
+  background: rgba(15, 23, 42, 0.8);
+  transition: 0.3s;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 30px;
+  font-size: 15px;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  transition: 0.4s;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 8%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: var(--primary);
+  filter: blur(150px);
+  opacity: 0.12;
+  border-radius: 50%;
+  top: -200px;
+  right: -100px;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-text h3 {
+  color: var(--primary);
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.hero-text h1 {
+  font-size: 56px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.hero-text h1 span {
+  color: var(--primary);
+}
+
+.hero-text p {
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 30px;
+  max-width: 550px;
+}
+
+.typing-container {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--white) !important;
+}
+
+#typing {
+  color: var(--primary);
+  border-right: 2px solid var(--primary);
+  animation: blink 0.75s step-end infinite;
+  padding-right: 5px;
+}
+
+@keyframes blink {
+  from, to { border-color: transparent }
+  50% { border-color: var(--primary); }
+}
+
+.hero-btn {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.4s;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #0f172a;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 194, 255, 0.3);
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #0f172a;
+  transform: translateY(-3px);
+}
+
+/* HERO IMAGE */
+.hero-image {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  transition: 0.3s ease-out;
+}
+
+.circle {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0, 194, 255, 0.2), rgba(255, 255, 255, 0.02));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  animation: float 5s ease-in-out infinite;
+}
+
+.circle img {
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+/* SECTION */
+section {
+  padding: 100px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.section-title span {
+  color: var(--primary);
+}
+
+.section-title p {
+  color: var(--gray);
+  font-size: 14px;
+}
+
+/* ABOUT */
+.about-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 50px;
+  align-items: center;
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.about-text h3 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.about-text p {
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* SERVICES */
+.services {
+  background: var(--dark2);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background: var(--dark);
+  padding: 40px 30px;
+  border-radius: 16px;
+  transition: 0.4s;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.service-card i {
+  font-size: 40px;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.service-card p {
+  color: var(--gray);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* SKILLS */
+.skills-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.skill {
+  margin-bottom: 25px;
+}
+
+.skill h4 {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  background: #1e293b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff9090, #ff0000);
+  border-radius: 20px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+/* CLASS AKTIF UNTUK SCROLL REVEAL ANIMATION */
+.skill.show .progress span {
+  transform: scaleX(1);
+}
+
+/* CONTACT */
+.contact-box {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-box p {
+  color: var(--gray);
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.social {
+  margin-top: 30px;
+}
+
+.social a {
+  width: 50px;
+  height: 50px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 10px;
+  border-radius: 50%;
+  text-decoration: none;
+  color: var(--primary);
+  border: 1px solid rgba(0, 194, 255, 0.3);
+  transition: 0.4s;
+  font-size: 18px;
+}
+
+.social a:hover {
+  background: var(--primary);
+  color: #0f172a;
+  border-color: var(--primary);
+  transform: translateY(-5px);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #090d16;
+  color: var(--gray);
+  font-size: 14px;
+  border-top: 1px solid rgba(255,255,255,0.02);
+}
+
+/* SCROLL REVEAL BASE STYLES */
+.hero-text, .hero-image, .about-image, .about-text, .service-card, .skill, .contact-box {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.hero-text.show, .hero-image.show, .about-image.show, .about-text.show, .service-card.show, .skill.show, .contact-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-text h1 { font-size: 44px; }
+  .circle { width: 300px; height: 300px; }
+}
+
+@media(max-width:768px){
+  header {
+    padding: 15px 5%;
+    flex-direction: column;
+    gap: 10px;
+  }
+  nav a { margin: 0 8px; font-size: 14px; }
+  .hero { text-align: center; padding-top: 160px; }
+  .hero-btn { justify-content: center; }
+  .hero-text h1 { font-size: 36px; }
+  .section-title h2 { font-size: 28px; }
+  section { padding: 60px 5%; }
+}
