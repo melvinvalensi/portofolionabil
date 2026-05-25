@@ -17,10 +17,9 @@ window.addEventListener("scroll", () => {
 
 // TYPING EFFECT
 const texts = [
-    "Creative Designer",
-    "DKV Teacher",
-    "Cinematic Storyteller",
-    "Content Creator"
+    "GAMER",
+    "TKJ STUDENT",
+    "TKJ DEPARTEMEN",
 ];
 
 let index = 0;
